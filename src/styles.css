@@ -78,3 +78,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .nav{margin-left:0}
   .lang{margin-left:auto;margin-right:14px}
 }
+
+/* Consent banner */
+.consent{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:16px 20px;background:var(--black);border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:1.5}
+.consent[hidden]{display:none}
+.consent p{flex:1 1 260px}
+.consent-actions{display:flex;gap:12px}
+.consent button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.consent button.pill{border-color:var(--ivory)}
+.consent button.pill:hover{background:var(--ivory);color:var(--black)}

@@ -17,6 +17,10 @@ interface Strings {
   'hotspot.email': string;
   'meta.title': string;
   'meta.description': string;
+  'consent.label': string;
+  'consent.text': string;
+  'consent.accept': string;
+  'consent.reject': string;
 }
 
 const STRINGS: Record<Lang, Strings> = {
@@ -32,6 +36,10 @@ const STRINGS: Record<Lang, Strings> = {
     'meta.title': 'DevrosAI — Made-to-measure agents. Skip complexity.',
     'meta.description':
       'Made-to-measure AI agents that connect your tools, data, and processes, turning complex operations into seamless outcomes.',
+    'consent.label': 'Cookies',
+    'consent.text': 'We use analytics cookies to understand how visitors use this site. No ads, no data sold.',
+    'consent.accept': 'Accept',
+    'consent.reject': 'Reject',
   },
   es: {
     'nav.solutions': 'Soluciones',
@@ -45,6 +53,10 @@ const STRINGS: Record<Lang, Strings> = {
     'meta.title': 'DevrosAI — Agentes a la medida. Elimina lo complejo.',
     'meta.description':
       'Agentes de IA personalizados que conectan tus herramientas, datos y procesos, convirtiendo operaciones complejas en resultados sin complicaciones.',
+    'consent.label': 'Cookies',
+    'consent.text': 'Usamos cookies de analítica para entender cómo se usa este sitio. Sin anuncios y sin vender datos.',
+    'consent.accept': 'Aceptar',
+    'consent.reject': 'Rechazar',
   },
 };
 
@@ -130,6 +142,6 @@ export function initLanguage(): void {
     const from = document.documentElement.lang;
     store(lang);
     applyLang(lang);
-    if (from !== lang) track('Language Switch', { from, to: lang });
+    if (from !== lang) track('language_switch', { from_lang: from, to_lang: lang });
   });
 }
