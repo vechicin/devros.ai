@@ -1,3 +1,4 @@
+import { track } from './analytics';
 import { qs, qsa } from './dom';
 
 export type Lang = 'en' | 'es';
@@ -126,7 +127,9 @@ export function initLanguage(): void {
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-lang]');
     const lang = button?.dataset.lang;
     if (!isLang(lang)) return;
+    const from = document.documentElement.lang;
     store(lang);
     applyLang(lang);
+    if (from !== lang) track('Language Switch', { from, to: lang });
   });
 }

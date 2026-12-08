@@ -1,3 +1,4 @@
+import { track } from './analytics';
 import { qs, qsa } from './dom';
 
 /** Highlights the nav item of the section in view; the hero highlights none. */
@@ -12,11 +13,17 @@ export function initScrollSpy(): void {
     if (id && section) sections.set(id, section);
   }
 
+  const seen = new Set<string>(); // report each section once per visit
   const observer = new IntersectionObserver(
     (entries: IntersectionObserverEntry[]) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const current = `#${entry.target.id}`;
+        const id = entry.target.id;
+        if (sections.has(id) && !seen.has(id)) {
+          seen.add(id);
+          track('Section View', { section: id });
+        }
+        const current = `#${id}`;
         links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === current));
       }
     },
