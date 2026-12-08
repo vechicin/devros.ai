@@ -21,7 +21,7 @@ export function initScrollSpy(): void {
         const id = entry.target.id;
         if (sections.has(id) && !seen.has(id)) {
           seen.add(id);
-          track('Section View', { section: id });
+          track('section_view', { section: id });
         }
         const current = `#${id}`;
         links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === current));
